@@ -1,5 +1,7 @@
 # QuickDL Studio Pro
 
+<img width="1920" height="1080" alt="QuickDL Studio Pro UI" src="https://github.com/user-attachments/assets/54c459ab-cec9-478a-81ff-c2b03aaf4946" />
+
 Fast, standalone Windows desktop media downloader built with Python, CustomTkinter, and yt-dlp.
 
 ## Download
