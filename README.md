@@ -1,13 +1,20 @@
 # QuickDL Studio Pro
 
-Desktop media downloader built with Python, CustomTkinter, and yt-dlp.
+Fast, standalone Windows desktop media downloader built with Python, CustomTkinter, and yt-dlp.
 
-## Prerequisites
-- Python 3.10+
-- yt-dlp and ffmpeg in system PATH
+## Download
 
-## Run from Source
-```bash
-pip install customtkinter
-python QuickDL_Pro.pyw
-```
+👉 **[Download QuickDL Studio Pro v4.0.0 (.exe)](https://github.com/LEGIT06/QuickDL-Studio-Pro/releases/latest)**
+
+*(Windows 64-bit standalone executable — no Python installation required)*
+
+## Key Features
+- **Video & Audio Extraction:** Download YouTube videos and audio in your preferred quality.
+- **Playlist Range Selection:** Download specific episodes or video ranges from large playlists.
+- **Smart Auto Cookies:** Seamless browser cookie integration for restricted or age-gated media.
+- **X (Twitter) HD Downloader:** Grab full-resolution photos directly from X links.
+
+## How to Run
+1. Download the `.exe` file from the **Releases** link above.
+2. Double-click to launch.
+3. *(If Windows SmartScreen pops up)* Click **More info** -> **Run anyway**.
