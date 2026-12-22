@@ -1,4 +1,3 @@
-<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -6,22 +5,24 @@
   <title>QuickDL Studio Pro — Universal Media Downloader</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-base: #06070a;
-      --bg-elevated: rgba(15, 19, 28, 0.78);
-      --bg-card: #0c0f16;
-      --cyan: #38b6ff;
-      --pill-cyan: #5ce1e6;
-      --white: #ffffff;
-      --silver: #9fa6b2;
-      --muted: #7c8594;
-      --border: rgba(255, 255, 255, 0.1);
-      --border-strong: rgba(255, 255, 255, 0.18);
+      --bg-app: #0d0d11;
+      --bg-panel: #131318;
+      --bg-canvas: #09090c;
+      --bg-input: #191922;
+      --border: #252531;
+      --border-strong: #323244;
+      --accent: #a855f7;
+      --accent-bright: #c084fc;
+      --accent-glow: rgba(168, 85, 247, 0.28);
+      --text-main: #f4f4f8;
+      --text-muted: #8b8b9e;
+      --text-dim: #5e5e72;
       --green: #34d399;
       --amber: #fbbf24;
-      --red: #f87171;
+      --red: #fb7185;
     }
 
     * {
@@ -35,34 +36,33 @@
     }
 
     body {
-      background-color: var(--bg-base);
-      background-image:
-        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(56, 182, 255, 0.14), transparent 70%),
-        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-      background-size: 100% 100%, 48px 48px, 48px 48px;
-      color: var(--white);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-app);
+      background-image: radial-gradient(rgba(168, 85, 247, 0.08) 1px, transparent 1px);
+      background-size: 22px 22px;
+      color: var(--text-main);
+      font-family: 'JetBrains Mono', monospace;
       min-height: 100vh;
+      display: flex;
+      flex-direction: column;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Sticky Glass Navigation */
+    /* Sticky Top Studio Bar */
     .navbar {
       position: sticky;
       top: 0;
       z-index: 100;
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      background: rgba(6, 7, 10, 0.72);
+      background: rgba(19, 19, 24, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
 
     .nav-inner {
-      max-width: 1160px;
+      max-width: 1280px;
       margin: 0 auto;
-      padding: 14px 24px;
+      padding: 10px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -72,82 +72,84 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       text-decoration: none;
-      color: var(--white);
+      color: var(--text-main);
     }
 
     .brand-icon {
-      width: 34px;
-      height: 34px;
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: var(--accent);
+      display: grid;
+      place-items: center;
+      color: #09090c;
+      font-weight: 700;
+      box-shadow: 0 0 12px var(--accent-glow);
       flex-shrink: 0;
     }
 
-    .brand-divider {
-      width: 1px;
-      height: 28px;
-      background: rgba(255, 255, 255, 0.25);
-    }
-
     .brand-wordmark {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 800;
-      font-size: 1.25rem;
-      letter-spacing: -0.02em;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.02em;
       line-height: 1;
+      text-transform: uppercase;
     }
 
     .brand-tag {
       font-size: 0.62rem;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      color: var(--cyan);
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      color: var(--accent-bright);
       text-transform: uppercase;
-      margin-top: 3px;
+      margin-top: 2px;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 22px;
     }
 
     .nav-links a {
-      color: var(--silver);
+      color: var(--text-muted);
       text-decoration: none;
-      font-size: 0.86rem;
+      font-size: 0.78rem;
       font-weight: 500;
-      transition: color 0.2s;
+      transition: color 0.15s;
     }
 
     .nav-links a:hover {
-      color: var(--white);
+      color: var(--text-main);
     }
 
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .engine-pill {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
+      gap: 7px;
+      padding: 5px 11px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
-      color: var(--silver);
+      color: var(--text-muted);
     }
 
     .status-dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: var(--amber);
       box-shadow: 0 0 8px var(--amber);
@@ -166,136 +168,175 @@
     }
 
     .nav-btn {
-      padding: 8px 15px;
-      border-radius: 8px;
-      background: rgba(56, 182, 255, 0.12);
-      border: 1px solid rgba(56, 182, 255, 0.35);
-      color: var(--cyan);
-      font-size: 0.8rem;
-      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 6px;
+      background: var(--accent);
+      border: 1px solid var(--accent);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 600;
       text-decoration: none;
-      transition: all 0.2s;
+      transition: filter 0.15s, box-shadow 0.15s;
     }
 
     .nav-btn:hover {
-      background: rgba(56, 182, 255, 0.22);
-      color: var(--white);
+      filter: brightness(1.1);
+      box-shadow: 0 0 14px var(--accent-glow);
     }
 
-    /* Hero Section */
-    .hero {
-      max-width: 1080px;
+    /* Main 3-Panel Studio Layout */
+    .workspace {
+      flex: 1;
+      max-width: 1280px;
+      width: 100%;
       margin: 0 auto;
-      padding: 64px 24px 28px;
-      text-align: center;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 220px 1fr 270px;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .panel-title {
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .layer-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.74rem;
+    }
+
+    .layer-item {
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .layer-item.active {
+      background: rgba(168, 85, 247, 0.12);
+      border-color: rgba(168, 85, 247, 0.4);
+      color: var(--text-main);
+    }
+
+    .layer-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--text-dim);
+    }
+
+    .layer-item.active .layer-dot {
+      background: var(--accent-bright);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    /* Center Viewport Canvas (Purple Glowing Frame) */
+    .viewport-frame {
+      background: var(--bg-panel);
+      border: 1.5px solid var(--accent);
+      border-radius: 10px;
+      box-shadow: 0 0 36px rgba(168, 85, 247, 0.16);
+      overflow: hidden;
+    }
+
+    .viewport-topbar {
+      padding: 10px 16px;
+      background: #101015;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .window-dots i {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: block;
+      background: #2f2f3f;
+    }
+
+    .studio-body {
+      padding: 28px 24px;
+      background: var(--bg-canvas);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
     }
 
     .platform-badge {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      padding: 7px 16px;
+      gap: 8px;
+      width: fit-content;
+      padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      font-size: 0.72rem;
+      background: rgba(168, 85, 247, 0.1);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      font-size: 0.65rem;
       font-weight: 600;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--silver);
-      margin-bottom: 22px;
-    }
-
-    .platform-badge span {
-      color: var(--cyan);
+      letter-spacing: 0.12em;
+      color: var(--accent-bright);
     }
 
     .hero-title {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 900;
-      font-size: clamp(2.8rem, 7vw, 5.4rem);
-      line-height: 0.98;
-      letter-spacing: -0.03em;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.9rem, 4vw, 2.65rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
       text-transform: uppercase;
-      margin-bottom: 14px;
     }
 
-    .hero-title .white-part {
-      color: var(--white);
-    }
-
-    .hero-title .grey-part {
-      background: linear-gradient(180deg, #b8c0cc 0%, #7d8696 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .hero-title .accent-part {
+      color: var(--accent-bright);
     }
 
     .hero-sub {
-      font-size: clamp(1rem, 2.2vw, 1.25rem);
-      color: var(--silver);
-      max-width: 620px;
-      margin: 0 auto 38px;
-      line-height: 1.55;
-      font-weight: 400;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      max-width: 580px;
     }
 
-    .hero-sub strong {
-      color: var(--white);
-      font-weight: 600;
-    }
-
-    /* Glassmorphic Downloader Studio Console */
-    .studio-shell {
-      max-width: 860px;
-      margin: 0 auto;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-strong);
-      border-radius: 20px;
-      box-shadow:
-        0 30px 90px rgba(0, 0, 0, 0.72),
-        0 0 0 1px rgba(56, 182, 255, 0.08) inset;
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      overflow: hidden;
-      text-align: left;
-    }
-
-    .studio-topbar {
-      padding: 12px 20px;
-      background: rgba(255, 255, 255, 0.025);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .window-dots {
-      display: flex;
-      gap: 7px;
-    }
-
-    .window-dots i {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      display: block;
-      background: rgba(255, 255, 255, 0.16);
-    }
-
-    .studio-body {
-      padding: 24px;
-    }
-
-    /* Main URL Input Row */
+    /* URL Input Bar */
     .input-bar {
       display: flex;
       gap: 10px;
-      margin-bottom: 20px;
     }
 
     .url-wrap {
@@ -307,166 +348,210 @@
 
     .url-wrap input {
       width: 100%;
-      padding: 16px 86px 16px 18px;
-      border-radius: 12px;
+      padding: 13px 76px 13px 14px;
+      border-radius: 7px;
       border: 1px solid var(--border-strong);
-      background: #07090d;
-      color: var(--white);
-      font-family: 'Inter', sans-serif;
-      font-size: 0.96rem;
+      background: var(--bg-input);
+      color: var(--text-main);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
       outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      transition: border-color 0.15s, box-shadow 0.15s;
     }
 
     .url-wrap input::placeholder {
-      color: #5d6675;
+      color: var(--text-dim);
     }
 
     .url-wrap input:focus {
-      border-color: var(--cyan);
-      box-shadow: 0 0 0 3px rgba(56, 182, 255, 0.15);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.18);
     }
 
     .paste-btn {
       position: absolute;
-      right: 10px;
-      padding: 7px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--silver);
-      font-size: 0.75rem;
+      right: 8px;
+      padding: 5px 10px;
+      border-radius: 5px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-panel);
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s;
     }
 
     .paste-btn:hover {
-      background: rgba(255, 255, 255, 0.12);
-      color: var(--white);
+      border-color: var(--accent);
+      color: var(--text-main);
     }
 
     .cta-btn {
-      background: var(--pill-cyan);
-      color: #04070b;
+      background: var(--accent);
+      color: #ffffff;
       border: none;
-      border-radius: 12px;
-      padding: 0 26px;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.88rem;
-      font-weight: 800;
+      border-radius: 7px;
+      padding: 0 20px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
       white-space: nowrap;
-      transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.2s;
-      box-shadow: 0 8px 24px rgba(92, 225, 230, 0.25);
+      box-shadow: 0 0 18px var(--accent-glow);
+      transition: filter 0.15s, transform 0.12s;
     }
 
     .cta-btn:hover:not(:disabled) {
-      filter: brightness(1.06);
+      filter: brightness(1.1);
       transform: translateY(-1px);
-      box-shadow: 0 12px 30px rgba(92, 225, 230, 0.35);
     }
 
     .cta-btn:disabled {
-      opacity: 0.55;
+      opacity: 0.5;
       cursor: not-allowed;
       transform: none;
     }
 
-    /* Controls Strip */
-    .controls-strip {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border);
+    /* Progress & Status */
+    .progress-track {
+      display: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      overflow: hidden;
     }
 
+    .progress-track.active {
+      display: block;
+    }
+    .progress-bar {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-bright));
+      transition: width 0.25s ease;
+    }
+
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      min-height: 20px;
+    }
+
+    .status-box {
+      display: none;
+      font-size: 0.74rem;
+      line-height: 1.45;
+      padding: 8px 11px;
+      border-radius: 6px;
+      flex: 1;
+    }
+
+    .status-box.info {
+      display: block;
+      background: rgba(168, 85, 247, 0.1);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      color: #e9d5ff;
+    }
+
+    .status-box.ok {
+      display: block;
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: #a7f3d0;
+    }
+
+    .status-box.error {
+      display: block;
+      background: rgba(251, 113, 133, 0.1);
+      border: 1px solid rgba(251, 113, 133, 0.35);
+      color: #fecdd3;
+    }
+
+    /* Right Inspector Controls */
     .control-group {
       display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .control-label {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--cyan);
-    }
-
-    .seg-group {
-      display: inline-flex;
-      background: #07090d;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 3px;
-      gap: 3px;
-    }
-
-    .seg-btn {
-      background: transparent;
-      border: none;
-      color: var(--silver);
-      padding: 7px 13px;
-      border-radius: 7px;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.18s;
-    }
-
-    .seg-btn:hover {
-      color: var(--white);
-    }
-
-    .seg-btn.active {
-      background: rgba(56, 182, 255, 0.18);
-      color: var(--white);
-      box-shadow: 0 0 0 1px rgba(56, 182, 255, 0.45) inset;
+      flex-direction: column;
+      gap: 7px;
     }
 
     .control-group.disabled {
-      opacity: 0.38;
+      opacity: 0.35;
       pointer-events: none;
     }
 
-    /* Cookies Attach Pill */
+    .control-label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .seg-group {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 5px;
+    }
+
+    .seg-btn {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 8px 8px;
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .seg-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-main);
+    }
+
+    .seg-btn.active {
+      background: rgba(168, 85, 247, 0.16);
+      border-color: var(--accent);
+      color: var(--text-main);
+    }
+
     .cookie-wrap {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .cookie-btn {
+      flex: 1;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 8px 13px;
-      border-radius: 9px;
-      border: 1px dashed rgba(255, 255, 255, 0.22);
-      background: rgba(255, 255, 255, 0.03);
-      color: var(--silver);
-      font-size: 0.78rem;
-      font-weight: 600;
+      justify-content: center;
+      padding: 9px 10px;
+      border-radius: 6px;
+      border: 1px dashed var(--border-strong);
+      background: var(--bg-input);
+      color: var(--text-muted);
+      font-size: 0.72rem;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: all 0.15s;
     }
 
     .cookie-btn:hover {
-      border-color: var(--cyan);
-      color: var(--white);
+      border-color: var(--accent);
+      color: var(--text-main);
     }
 
     .cookie-btn.attached {
@@ -478,15 +563,14 @@
 
     .cookie-clear {
       display: none;
-      background: rgba(248, 113, 113, 0.14);
-      border: 1px solid rgba(248, 113, 113, 0.35);
+      background: rgba(251, 113, 133, 0.14);
+      border: 1px solid rgba(251, 113, 133, 0.35);
       color: var(--red);
-      width: 28px;
-      height: 28px;
-      border-radius: 7px;
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
       cursor: pointer;
       font-weight: 700;
-      font-size: 0.9rem;
     }
 
     .cookie-clear.show {
@@ -499,242 +583,147 @@
       display: none;
     }
 
-    /* Animated Progress & Status */
-    .progress-track {
-      display: none;
-      margin-top: 18px;
-      height: 4px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      overflow: hidden;
-    }
-
-    .progress-track.active {
-      display: block;
-    }
-
-    .progress-bar {
-      width: 40%;
-      height: 100%;
-      background: linear-gradient(90deg, var(--cyan), var(--pill-cyan));
-      border-radius: 999px;
-      animation: slideLoad 1.3s ease-in-out infinite;
-    }
-
-    @keyframes slideLoad {
-      0% { transform: translateX(-100%); }
-      100% { transform: translateX(300%); }
-    }
-
-    .status-box {
-      display: none;
-      margin-top: 16px;
-      padding: 13px 16px;
-      border-radius: 10px;
-      font-size: 0.84rem;
-      line-height: 1.5;
-      font-weight: 500;
-    }
-
-    .status-box.info {
-      display: block;
-      background: rgba(56, 182, 255, 0.08);
-      border: 1px solid rgba(56, 182, 255, 0.3);
-      color: #bae6fd;
-    }
-
-    .status-box.ok {
-      display: block;
-      background: rgba(52, 211, 153, 0.08);
-      border: 1px solid rgba(52, 211, 153, 0.35);
-      color: #a7f3d0;
-    }
-
-    .status-box.error {
-      display: block;
-      background: rgba(248, 113, 113, 0.08);
-      border: 1px solid rgba(248, 113, 113, 0.35);
-      color: #fecaca;
-    }
-
-    /* Full-Width Animated Signature Wave */
-    .wave-section {
-      width: 100%;
-      height: 110px;
-      margin: 26px 0 18px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    #waveCanvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    /* Section Containers */
+    /* Bento Features & Desktop Banner */
     .container {
-      max-width: 1120px;
+      max-width: 1280px;
+      width: 100%;
       margin: 0 auto;
-      padding: 24px 24px 64px;
+      padding: 8px 20px 44px;
     }
 
     .section-head {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 24px;
-      flex-wrap: wrap;
+      margin-bottom: 16px;
     }
 
     .section-kicker {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.22em;
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--cyan);
-      margin-bottom: 6px;
+      color: var(--accent-bright);
+      margin-bottom: 4px;
     }
 
     .section-title {
-      font-family: 'Montserrat', sans-serif;
-      font-size: clamp(1.5rem, 3vw, 2.1rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
     }
 
-    /* Bento Grid */
     .bento-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-      margin-bottom: 48px;
+      gap: 12px;
+      margin-bottom: 24px;
     }
 
     .bento-card {
-      background: var(--bg-card);
+      background: var(--bg-panel);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
-      transition: border-color 0.2s, transform 0.2s;
+      border-radius: 10px;
+      padding: 16px;
+      transition: border-color 0.15s;
     }
 
     .bento-card:hover {
-      border-color: rgba(56, 182, 255, 0.4);
-      transform: translateY(-2px);
+      border-color: rgba(168, 85, 247, 0.45);
     }
 
     .card-code {
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      color: var(--cyan);
-      margin-bottom: 12px;
-      text-transform: uppercase;
+      font-size: 0.64rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--accent-bright);
+      margin-bottom: 8px;
     }
 
     .bento-card h3 {
-      font-size: 1.02rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-      color: var(--white);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.96rem;
+      margin-bottom: 6px;
     }
 
     .bento-card p {
-      font-size: 0.84rem;
+      font-size: 0.74rem;
       line-height: 1.55;
-      color: var(--silver);
+      color: var(--text-muted);
     }
 
-    /* Desktop App Spotlight Banner */
     .desktop-banner {
-      background: linear-gradient(135deg, rgba(16, 24, 38, 0.92), rgba(10, 13, 20, 0.96));
+      background: var(--bg-panel);
       border: 1px solid var(--border-strong);
-      border-radius: 20px;
-      padding: 32px;
+      border-radius: 10px;
+      padding: 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 28px;
+      gap: 20px;
       flex-wrap: wrap;
     }
 
-    .desktop-info {
-      max-width: 640px;
-    }
-
     .desktop-info h2 {
-      font-family: 'Montserrat', sans-serif;
-      font-size: clamp(1.35rem, 2.6vw, 1.85rem);
-      font-weight: 800;
-      margin-bottom: 8px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.25rem;
+      margin-bottom: 6px;
     }
 
     .desktop-info p {
-      font-size: 0.9rem;
-      color: var(--silver);
-      line-height: 1.6;
-      margin-bottom: 14px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin-bottom: 10px;
+      max-width: 660px;
     }
 
     .desktop-tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
     }
 
     .desktop-tags span {
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 5px 11px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.05);
+      font-size: 0.66rem;
+      padding: 4px 8px;
+      border-radius: 5px;
+      background: var(--bg-input);
       border: 1px solid var(--border);
-      color: #d1d5db;
+      color: var(--text-muted);
     }
 
     .desktop-cta {
-      padding: 14px 24px;
-      border-radius: 11px;
-      background: var(--white);
-      color: #05070a;
-      font-size: 0.86rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
+      padding: 11px 18px;
+      border-radius: 7px;
+      background: var(--text-main);
+      color: #09090c;
+      font-size: 0.76rem;
+      font-weight: 700;
       text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: transform 0.15s, background 0.2s;
+      text-transform: uppercase;
+      white-space: nowrap;
     }
-
     .desktop-cta:hover {
-      background: var(--pill-cyan);
-      transform: translateY(-1px);
+      background: var(--accent-bright);
     }
 
-    /* Footer */
     footer {
       border-top: 1px solid var(--border);
-      padding: 26px 24px;
+      background: var(--bg-panel);
+      padding: 16px 20px;
       text-align: center;
-      font-size: 0.8rem;
-      color: var(--muted);
+      font-size: 0.7rem;
+      color: var(--text-muted);
     }
 
     footer a {
-      color: var(--silver);
+      color: var(--accent-bright);
       text-decoration: none;
     }
 
-    footer a:hover {
-      color: var(--cyan);
-    }
-
     /* Responsive */
-    @media (max-width: 920px) {
+    @media (max-width: 980px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
       .bento-grid {
         grid-template-columns: repeat(2, 1fr);
       }
@@ -743,86 +732,26 @@
       }
     }
 
-    @media (max-width: 640px) {
-      .hero {
-        padding: 40px 16px 20px;
-      }
-      .nav-inner {
-        padding: 12px 16px;
-      }
-      .nav-btn {
-        display: none;
-      }
-      .studio-body {
-        padding: 18px;
-      }
+    @media (max-width: 600px) {
       .input-bar {
         flex-direction: column;
       }
       .cta-btn {
-        padding: 15px 20px;
+        padding: 13px 16px;
         width: 100%;
       }
       .bento-grid {
         grid-template-columns: 1fr;
       }
-      .desktop-banner {
-        padding: 22px;
-      }
-      .desktop-cta {
-        width: 100%;
-        justify-content: center;
-      }
     }
-    /* Live Progress Bar */
-.progress-box {
-  display: none;
-  margin-top: 16px;
-  background: rgba(12, 15, 22, 0.95);
-  border: 1px solid rgba(56, 182, 255, 0.35);
-  border-radius: 12px;
-  padding: 14px 16px;
-  text-align: left;
-}
-.progress-header {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.85rem;
-  margin-bottom: 8px;
-}
-#statusText { color: #5ce1e6; font-weight: 600; }
-#percentText { color: #ffffff; font-weight: 700; }
-.progress-track {
-  width: 100%;
-  height: 8px;
-  background: rgba(255, 255, 255, 0.08);
-  border-radius: 99px;
-  overflow: hidden;
-}
-#progressBar {
-  width: 0%;
-  height: 100%;
-  background: linear-gradient(90deg, #38b6ff, #5ce1e6);
-  transition: width 0.25s ease;
-}
-#speedText {
-  font-size: 0.75rem;
-  color: #8b949e;
-  margin-top: 6px;
-}
   </style>
 </head>
 <body>
-  <!-- Sticky Glass Navigation -->
+  <!-- Sticky Top Bar -->
   <nav class="navbar">
     <div class="nav-inner">
       <a href="#" class="brand">
-        <svg class="brand-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M12 14V34C12 45.0457 20.9543 54 32 54C43.0457 54 52 45.0457 52 34V14" stroke="#38B6FF" stroke-width="5" stroke-linecap="round"/>
-          <path d="M21 18V33C21 39.0751 25.9249 44 32 44C38.0751 44 43 39.0751 43 33V18" stroke="#38B6FF" stroke-width="4.5" stroke-linecap="round"/>
-          <path d="M32 10V33M32 33L25 26M32 33L39 26" stroke="#38B6FF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <div class="brand-divider"></div>
+        <div class="brand-icon">↓</div>
         <div>
           <div class="brand-wordmark">quickdl</div>
           <div class="brand-tag">STUDIO PRO</div>
@@ -830,9 +759,9 @@
       </a>
 
       <div class="nav-links">
-        <a href="#studio">Web Studio</a>
+        <a href="#studio">Scene</a>
         <a href="#features">Architecture</a>
-        <a href="#desktop">Desktop App</a>
+        <a href="#desktop">Windows .exe</a>
       </div>
 
       <div class="nav-right">
@@ -840,31 +769,45 @@
           <span class="status-dot" id="statusDot"></span>
           <span id="engineText">Waking Engine</span>
         </div>
-        <a class="nav-btn" href="https://github.com/LEGIT06/QuickDL-Studio-Pro/releases" target="_blank" rel="noopener">Windows .exe</a>
+        <a class="nav-btn" href="https://github.com/LEGIT06/QuickDL-Studio-Pro/releases" target="_blank" rel="noopener">Get .exe</a>
       </div>
     </div>
   </nav>
 
-  <!-- Hero & Interactive Downloader Console -->
-  <section class="hero" id="studio">
-    <div class="platform-badge">
-      WINDOWS <span>•</span> MACOS <span>•</span> IOS <span>•</span> ANDROID
-    </div>
+  <!-- 3-Panel Cyra-Style Studio Workspace -->
+  <form id="dlForm" class="workspace">
+    <!-- Left Hierarchy Panel -->
+    <aside class="panel">
+      <div class="panel-title">
+        <span>Scenes / Sources</span>
+        <span>v4.0</span>
+      </div>
+      <div class="layer-list">
+        <div class="layer-item active"><span>youtube_dl</span><span class="layer-dot"></span></div>
+        <div class="layer-item"><span>x_twitter_hd</span><span class="layer-dot"></span></div>
+        <div class="layer-item"><span>instagram_reel</span><span class="layer-dot"></span></div>
+        <div class="layer-item"><span>facebook_media</span><span class="layer-dot"></span></div>
+        <div class="layer-item"><span>ffmpeg_muxer</span><span class="layer-dot"></span></div>
+      </div>
+    </aside>
 
-    <h1 class="hero-title">
-      <span class="white-part">QUICKDL</span> <span class="grey-part">STUDIO</span>
-    </h1>
-    <p class="hero-sub">
-      <strong>Universal Media Downloader.</strong> Direct cloud FFmpeg merging, zero ads, instant MP4 &amp; MP3 extraction right from your browser.
-    </p>
-
-    <div class="studio-shell">
-      <div class="studio-topbar">
+    <!-- Center Glowing Viewport Canvas -->
+    <section class="viewport-frame" id="studio">
+      <div class="viewport-topbar">
         <div class="window-dots"><i></i><i></i><i></i></div>
-        <div>DIRECT STREAM • FFMPEG MERGE • V4.0 WEB</div>
+        <div>Scene: Media_Downloader • Cloud FFmpeg</div>
       </div>
 
-      <form id="dlForm" class="studio-body">
+      <div class="studio-body">
+        <div class="platform-badge">WINDOWS • MACOS • IOS • ANDROID</div>
+
+        <div>
+          <h1 class="hero-title">QUICKDL <span class="accent-part">STUDIO</span></h1>
+          <p class="hero-sub">
+            Universal Media Downloader. Direct cloud FFmpeg merging, zero ads, instant MP4 &amp; MP3 extraction right from your browser.
+          </p>
+        </div>
+
         <div class="input-bar">
           <div class="url-wrap">
             <input type="url" id="url" placeholder="Paste YouTube, X, or video URL here..." required autocomplete="off" />
@@ -876,57 +819,60 @@
           </button>
         </div>
 
-        <div class="controls-strip">
-          <div class="control-group">
-            <span class="control-label">Format</span>
-            <div class="seg-group" id="modeGroup">
-              <button type="button" class="seg-btn active" data-mode="video">Video (MP4)</button>
-              <button type="button" class="seg-btn" data-mode="audio">Audio (MP3)</button>
-            </div>
-          </div>
-
-          <div class="control-group" id="qualityGroupWrap">
-            <span class="control-label">Quality</span>
-            <div class="seg-group" id="qualityGroup">
-              <button type="button" class="seg-btn active" data-quality="best">Best</button>
-              <button type="button" class="seg-btn" data-quality="1080">1080p</button>
-              <button type="button" class="seg-btn" data-quality="720">720p</button>
-              <button type="button" class="seg-btn" data-quality="480">480p</button>
-            </div>
-          </div>
-
-          <div class="cookie-wrap">
-            <input type="file" id="cookies" accept=".txt" />
-            <label for="cookies" id="cookieLabel" class="cookie-btn">
-              <span>+ cookies.txt</span>
-            </label>
-            <button type="button" id="cookieClear" class="cookie-clear" title="Remove cookies file">&times;</button>
-          </div>
-        </div>
-
-       <div class="progress-track" id="progressTrack">
+        <div class="progress-track" id="progressTrack">
           <div class="progress-bar" id="progressBar"></div>
         </div>
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
-          <div id="status" class="status-box" style="margin:0;"></div>
-          <span id="percentText" style="color:#5ce1e6; font-weight:700; font-size:0.85rem;"></span>
+
+        <div class="status-row">
+          <div id="status" class="status-box"></div>
+          <span id="percentText" style="color: var(--accent-bright); font-weight: 700; font-size: 0.78rem;"></span>
         </div>
-      </form>
-    </div>
-  </section>
+      </div>
+    </section>
 
-  <!-- Signature Full-Width Animated Dashed Wave -->
-  <div class="wave-section" aria-hidden="true">
-    <canvas id="waveCanvas"></canvas>
-  </div>
+    <!-- Right Inspector Panel -->
+    <aside class="panel">
+      <div class="panel-title">
+        <span>Inspector</span>
+        <span>Output</span>
+      </div>
 
-  <!-- Architecture & Bento Features -->
+      <div class="control-group">
+        <span class="control-label">Format Mode</span>
+        <div class="seg-group" id="modeGroup">
+          <button type="button" class="seg-btn active" data-mode="video">Video MP4</button>
+          <button type="button" class="seg-btn" data-mode="audio">Audio MP3</button>
+        </div>
+      </div>
+
+      <div class="control-group" id="qualityGroupWrap">
+        <span class="control-label">Resolution</span>
+        <div class="seg-group" id="qualityGroup">
+          <button type="button" class="seg-btn active" data-quality="best">Best</button>
+          <button type="button" class="seg-btn" data-quality="1080">1080p</button>
+          <button type="button" class="seg-btn" data-quality="720">720p</button>
+          <button type="button" class="seg-btn" data-quality="480">480p</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <span class="control-label">Auth Cookies (Optional)</span>
+        <div class="cookie-wrap">
+          <input type="file" id="cookies" accept=".txt" />
+          <label for="cookies" id="cookieLabel" class="cookie-btn">
+            <span>+ cookies.txt</span>
+          </label>
+          <button type="button" id="cookieClear" class="cookie-clear" title="Remove cookies file">&times;</button>
+        </div>
+      </div>
+    </aside>
+  </form>
+
+  <!-- Architecture Bento Grid -->
   <section class="container" id="features">
     <div class="section-head">
-      <div>
-        <div class="section-kicker">SYSTEM ARCHITECTURE</div>
-        <h2 class="section-title">Built for speed, quality &amp; zero clutter</h2>
-      </div>
+      <div class="section-kicker">SYSTEM ARCHITECTURE</div>
+      <h2 class="section-title">Built for speed, quality &amp; zero clutter</h2>
     </div>
 
     <div class="bento-grid">
@@ -935,19 +881,16 @@
         <h3>Cloud FFmpeg Merge</h3>
         <p>Automatically combines high-resolution video streams with crisp audio tracks into ready-to-play MP4 files.</p>
       </div>
-
       <div class="bento-card">
         <div class="card-code">SPEC 02 • AUDIO</div>
         <h3>192kbps MP3 Engine</h3>
         <p>Switch to Audio mode in one click to strip clean MP3 tracks directly for music, lectures, or podcasts.</p>
       </div>
-
       <div class="bento-card">
         <div class="card-code">SPEC 03 • PRIVACY</div>
         <h3>Auto-Cleanup Stream</h3>
         <p>Every download runs inside an isolated temporary directory and wipes immediately after delivery.</p>
       </div>
-
       <div class="bento-card">
         <div class="card-code">SPEC 04 • ACCESS</div>
         <h3>Restricted Media Ready</h3>
@@ -955,7 +898,6 @@
       </div>
     </div>
 
-    <!-- Desktop App Spotlight -->
     <div class="desktop-banner" id="desktop">
       <div class="desktop-info">
         <div class="section-kicker">NATIVE WINDOWS EDITION</div>
@@ -1001,58 +943,6 @@
       engineText.textContent = "Standby Mode";
     }
     wakeEngine();
-
-    // Animated Multi-Color Dashed Light Wave
-    const canvas = document.getElementById("waveCanvas");
-    const ctx = canvas.getContext("2d");
-    let waveTime = 0;
-
-    const strands = [
-      { color: "#38b6ff", amp: 30, phase: 0.2, yOff: 8 },
-      { color: "#facc15", amp: 24, phase: 0.65, yOff: 0 },
-      { color: "#ef4444", amp: 32, phase: 1.1, yOff: -6 },
-      { color: "#ec4899", amp: 22, phase: 1.55, yOff: 5 },
-      { color: "#e5e7eb", amp: 18, phase: 2.0, yOff: -2 },
-      { color: "#22d3ee", amp: 28, phase: 2.45, yOff: 10 },
-      { color: "#f87171", amp: 20, phase: 2.9, yOff: -8 }
-    ];
-
-    function resizeWave() {
-      const dpr = window.devicePixelRatio || 1;
-      const rect = canvas.getBoundingClientRect();
-      canvas.width = rect.width * dpr;
-      canvas.height = rect.height * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    function animateWave() {
-      const w = canvas.clientWidth;
-      const h = canvas.clientHeight;
-      ctx.clearRect(0, 0, w, h);
-
-      const focalX = w * 0.72;
-      const centerY = h * 0.5;
-
-      strands.forEach((s, idx) => {
-        ctx.fillStyle = s.color;
-        for (let x = 0; x < w; x += 13) {
-          const distFromFocal = Math.abs(x - focalX) / w;
-          const spread = 0.14 + distFromFocal * 1.45;
-          const wave = Math.sin((x / w) * Math.PI * 2.2 + s.phase + waveTime) * s.amp * spread;
-          const y = centerY + wave + s.yOff * spread;
-          const dashLen = 5 + ((x + idx * 9) % 7);
-          ctx.globalAlpha = 0.8;
-          ctx.fillRect(x, y, dashLen, 2);
-        }
-      });
-
-      waveTime += 0.012;
-      requestAnimationFrame(animateWave);
-    }
-
-    resizeWave();
-    window.addEventListener("resize", resizeWave);
-    animateWave();
 
     // Interactive Segmented Controls
     let selectedMode = "video";
